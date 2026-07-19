@@ -1,0 +1,8 @@
+{
+  "label": "系统监控与观测",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "基于 Prometheus、Grafana 及 Alertmanager 的一站式全栈云原生监控、告警路由与通知管理配置。"
+  }
+}

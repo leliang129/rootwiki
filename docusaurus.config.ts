@@ -1,0 +1,173 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+
+// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+
+const config: Config = {
+  title: 'RootWiki',
+  tagline: '至高权限的系统沉淀与硬核技术百科',
+  favicon: 'img/favicon.svg',
+
+  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
+  future: {
+    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+  },
+
+  // Set the production url of your site here
+  url: 'https://your-docusaurus-site.example.com',
+  // Set the /<baseUrl>/ pathname under which your site is served
+  // For GitHub pages deployment, it is often '/<projectName>/'
+  baseUrl: '/',
+
+  // GitHub pages deployment config.
+  // If you aren't using GitHub pages, you don't need these.
+  organizationName: 'ops', // Usually your GitHub org/user name.
+  projectName: 'onlydocs', // Usually your repo name.
+
+  onBrokenLinks: 'throw',
+
+  // Even if you don't use internationalization, you can use this field to set
+  // useful metadata like html lang. For example, if your site is Chinese, you
+  // may want to replace "en" with "zh-Hans".
+  i18n: {
+    defaultLocale: 'zh-Hans',
+    locales: ['zh-Hans'],
+  },
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          sidebarPath: './sidebars.ts',
+          routeBasePath: '/', // 启用纯文档 (Docs-only) 模式
+        },
+        blog: false, // 禁用默认的博客系统，用 docs 来记录工作日常
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themeConfig: {
+    // Replace with your project's social card
+    image: 'img/docusaurus-social-card.jpg',
+    colorMode: {
+      respectPrefersColorScheme: true,
+    },
+    navbar: {
+      title: 'RootWiki',
+      logo: {
+        alt: 'RootWiki Logo',
+        src: 'img/logo.svg',
+      },
+      items: [
+        {
+          type: 'docSidebar',
+          sidebarId: 'knowledgeSidebar',
+          position: 'left',
+          label: '知识库',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'containerSidebar',
+          position: 'left',
+          label: '容器与编排',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'monitorSidebar',
+          position: 'left',
+          label: '监控与观测',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'dataSidebar',
+          position: 'left',
+          label: '数据与中间件',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'devopsSidebar',
+          position: 'left',
+          label: 'CI/CD & GitOps',
+        },
+      ],
+    },
+    footer: {
+      style: 'dark',
+      links: [
+        {
+          title: '快速通道',
+          items: [
+            {
+              label: '知识库',
+              to: '/',
+            },
+            {
+              label: '容器与编排',
+              to: '/container/docker',
+            },
+            {
+              label: '监控与观测',
+              to: '/monitor/prometheus',
+            },
+          ],
+        },
+        {
+          title: '快速通道 2',
+          items: [
+            {
+              label: '数据与中间件',
+              to: '/data/mysql',
+            },
+            {
+              label: 'CI/CD & GitOps',
+              to: '/devops/gitlab',
+            },
+          ],
+        },
+        {
+          title: '常用运维工具/社区',
+          items: [
+            {
+              label: 'Kubernetes 官网',
+              href: 'https://kubernetes.io/zh-cn/',
+            },
+            {
+              label: 'Docusaurus 官网',
+              href: 'https://docusaurus.io/',
+            },
+            {
+              label: 'Linux 运维社区',
+              href: 'https://linux.cn/',
+            },
+          ],
+        },
+      ],
+      copyright: `Copyright © ${new Date().getFullYear()} RootWiki. Built with Docusaurus.`,
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+      additionalLanguages: [
+        'bash',
+        'docker',
+        'go',
+        'groovy',
+        'ini',
+        'json',
+        'nginx',
+        'promql',
+        'properties',
+        'python',
+        'sql',
+        'yaml'
+      ],
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

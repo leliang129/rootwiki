@@ -1,0 +1,8 @@
+{
+  "label": "CI/CD & GitOps",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "GitLab CI、Jenkins 自动化构建流水线与 Argo CD、Argo Rollouts 云原生金丝雀渐进式交付最佳实践。"
+  }
+}

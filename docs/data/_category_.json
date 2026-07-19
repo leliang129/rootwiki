@@ -1,0 +1,8 @@
+{
+  "label": "数据存储与中间件",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "关系型数据库 MySQL、缓存 Redis、搜索引擎 Elasticsearch 及高吞吐消息队列 Kafka 的高可用运维调优实践。"
+  }
+}

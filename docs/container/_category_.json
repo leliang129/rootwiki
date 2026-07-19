@@ -1,0 +1,8 @@
+{
+  "label": "容器与集群编排",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Docker 容器化实践与企业级 Kubernetes 集群高可用部署、高频诊断运维手册。"
+  }
+}

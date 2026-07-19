@@ -1,0 +1,8 @@
+{
+  "label": "容器与 Kubernetes",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "记录 Docker 容器、Kubernetes 编排以及相关微服务架构的实践与命令速查。"
+  }
+}
