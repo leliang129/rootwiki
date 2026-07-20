@@ -1,0 +1,8 @@
+{
+  "label": "Docker",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "从零开始学习 Docker：安装、镜像、分层文件系统、容器、网络、存储、Compose、安全与故障诊断。建议按侧边栏顺序阅读并完成每篇实验。"
+  }
+}

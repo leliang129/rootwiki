@@ -187,7 +187,7 @@ const config: Config = {
             },
             {
               label: '容器与编排',
-              to: '/container/docker',
+              to: '/container/docker/overview',
             },
             {
               label: '监控与观测',
