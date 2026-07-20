@@ -31,9 +31,11 @@ Docker 是目前最流行的轻量级容器化技术。本文记录了 Docker �
 }
 ```
 
-:::note 配置说明
+:::note[配置说明]
+
 * `native.cgroupdriver=systemd`：在使用 Kubernetes 时，必须保证 Docker 与 Kubelet 的 cgroup 驱动一致。
 * `log-opts`：配置日志文件最大为 100M，最多保留 3 个归档，防止容器日志占满磁盘。
+
 :::
 
 应用配置并重启 Docker：

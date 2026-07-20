@@ -41,8 +41,10 @@ unclean.leader.election.enable=false # 关闭不干净的选举（防止丢失�
 
 ## 2. 常用命令行运维（Kafka CLI）
 
-:::note 提示
+:::note[提示]
+
 以下命令基于 Kafka 3.x 较新版本，如果依然使用旧版本，需要将 `--bootstrap-server` 参数替换为对应的 `--zookeeper` 配置。
+
 :::
 
 ### Topic 基础操作

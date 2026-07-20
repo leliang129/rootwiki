@@ -71,28 +71,107 @@ const config: Config = {
           label: '知识库',
         },
         {
-          type: 'docSidebar',
-          sidebarId: 'containerSidebar',
+          type: 'dropdown',
           position: 'left',
           label: '容器与编排',
+          items: [
+            {
+              type: 'docSidebar',
+              sidebarId: 'dockerSidebar',
+              label: 'Docker 配置与命令',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'kubernetesSidebar',
+              label: 'Kubernetes 运维命令',
+            },
+          ],
         },
         {
-          type: 'docSidebar',
-          sidebarId: 'monitorSidebar',
+          type: 'dropdown',
           position: 'left',
           label: '监控与观测',
+          items: [
+            {
+              type: 'docSidebar',
+              sidebarId: 'prometheusSidebar',
+              label: 'Prometheus 架构配置',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'grafanaSidebar',
+              label: 'Grafana 看板设计',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'alertmanagerSidebar',
+              label: 'Alertmanager 告警路由',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'nightingaleSidebar',
+              label: '夜莺监控与告警',
+            },
+          ],
         },
         {
-          type: 'docSidebar',
-          sidebarId: 'dataSidebar',
+          type: 'dropdown',
           position: 'left',
           label: '数据与中间件',
+          items: [
+            {
+              type: 'docSidebar',
+              sidebarId: 'mysqlSidebar',
+              label: 'MySQL 性能调优',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'redisSidebar',
+              label: 'Redis 高可用维护',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'elasticsearchSidebar',
+              label: 'Elasticsearch 分片维护',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'kafkaSidebar',
+              label: 'Kafka 集群运维',
+            },
+          ],
         },
         {
-          type: 'docSidebar',
-          sidebarId: 'devopsSidebar',
+          type: 'dropdown',
           position: 'left',
           label: 'CI/CD & GitOps',
+          items: [
+            {
+              type: 'docSidebar',
+              sidebarId: 'gitlabSidebar',
+              label: 'GitLab Runner 部署',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'jenkinsSidebar',
+              label: 'Jenkins 声明式流水线',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'argocdSidebar',
+              label: 'Argo CD GitOps 管理',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'argorolloutSidebar',
+              label: 'Argo Rollouts 渐进交付',
+            },
+          ],
+        },
+        {
+          to: '/nav',
+          label: '常用导航',
+          position: 'right',
         },
       ],
     },

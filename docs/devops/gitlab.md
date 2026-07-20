@@ -39,8 +39,10 @@ gitlab-runner register \
   --docker-volumes "/cache"
 ```
 
-:::tip 挂载 Docker 套接字
+:::tip[挂载 Docker 套接字]
+
 注册参数中挂载了 `/var/run/docker.sock`，这使 Runner 能够在 Docker 执行器内使用 **Docker-in-Docker (dind)** 技术执行 `docker build` 镜像打包任务。
+
 :::
 
 ---

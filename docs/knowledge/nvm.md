@@ -25,9 +25,9 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 ```
 
-:::tip 国内加速下载
-如果遇到 GitHub 连接超时或网络受限，可以使用 gitee 镜像站下载：
+:::tip[国内加速下载]
 ```bash
+如果遇到 GitHub 连接超时或网络受限，可以使用 gitee 镜像站下载：
 git clone https://gitee.com/mirrors/nvm.git ~/.nvm && cd ~/.nvm && git checkout v0.39.7
 ```
 :::
