@@ -1,0 +1,8 @@
+{
+  "label": "Redis 运维实战手册",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "面向运维、DevOps 与 SRE 的 Redis 部署、高可用、监控、备份、性能优化与故障排查手册。"
+  }
+}
