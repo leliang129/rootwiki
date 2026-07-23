@@ -1,0 +1,8 @@
+{
+  "label": "Python 运维自动化",
+  "position": 1,
+  "link": {
+    "type": "doc",
+    "id": "automation/python/intro"
+  }
+}

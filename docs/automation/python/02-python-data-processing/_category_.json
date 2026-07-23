@@ -1,0 +1,8 @@
+{
+  "label": "第二阶段：数据处理能力",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "字符串、文件、JSON、YAML、CSV/Excel——日志解析与配置处理的核心技能。"
+  }
+}

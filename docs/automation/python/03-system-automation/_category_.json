@@ -1,0 +1,8 @@
+{
+  "label": "第三阶段：Linux 系统自动化",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "文件系统、命令执行、进程与日志分析、服务器巡检脚本。"
+  }
+}

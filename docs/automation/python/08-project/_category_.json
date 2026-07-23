@@ -1,0 +1,8 @@
+{
+  "label": "第八阶段：综合实战项目",
+  "position": 8,
+  "link": {
+    "type": "generated-index",
+    "description": "巡检平台、K8s 运维平台、镜像同步平台——串联前七阶段能力。"
+  }
+}

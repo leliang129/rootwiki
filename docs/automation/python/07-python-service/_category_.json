@@ -1,0 +1,8 @@
+{
+  "label": "第七阶段：Python 服务开发",
+  "position": 7,
+  "link": {
+    "type": "generated-index",
+    "description": "FastAPI、认证鉴权与 Webhook，把脚本升级为可调用服务。"
+  }
+}

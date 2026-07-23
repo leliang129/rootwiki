@@ -1,0 +1,8 @@
+{
+  "label": "第四阶段：网络与远程自动化",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Socket、HTTP、SSH 与第三方 API，打通远程与平台接口。"
+  }
+}

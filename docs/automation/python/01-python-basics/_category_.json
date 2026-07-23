@@ -1,0 +1,8 @@
+{
+  "label": "第一阶段：Python 基础能力",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "变量、容器类型、条件循环与函数封装，打牢运维脚本的语法基础。"
+  }
+}

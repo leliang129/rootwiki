@@ -1,0 +1,8 @@
+{
+  "label": "第九阶段：生产工程化",
+  "position": 9,
+  "link": {
+    "type": "generated-index",
+    "description": "把运维脚本升级为可测试、可审计、可部署、可观测的生产自动化系统。"
+  }
+}
