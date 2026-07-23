@@ -1,0 +1,8 @@
+{
+  "label": "Terraform 基础设施",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "面向运维的 Terraform / IaC 系列：Provider、状态管理、模块化、规划变更与生产协作规范。"
+  }
+}

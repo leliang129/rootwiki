@@ -73,6 +73,28 @@ const config: Config = {
         {
           type: 'dropdown',
           position: 'left',
+          label: '运维自动化',
+          items: [
+            {
+              type: 'docSidebar',
+              sidebarId: 'pythonSidebar',
+              label: 'Python 运维自动化',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'ansibleSidebar',
+              label: 'Ansible 配置编排',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'terraformSidebar',
+              label: 'Terraform 基础设施',
+            },
+          ],
+        },
+        {
+          type: 'dropdown',
+          position: 'left',
           label: '容器与编排',
           items: [
             {
@@ -184,6 +206,10 @@ const config: Config = {
             {
               label: '工作日志',
               to: '/',
+            },
+            {
+              label: '运维自动化',
+              to: '/automation/python/overview',
             },
             {
               label: '容器与编排',
