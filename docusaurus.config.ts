@@ -68,7 +68,7 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'knowledgeSidebar',
           position: 'left',
-          label: '知识库',
+          label: '工作日志',
         },
         {
           type: 'dropdown',
@@ -182,7 +182,7 @@ const config: Config = {
           title: '快速通道',
           items: [
             {
-              label: '知识库',
+              label: '工作日志',
               to: '/',
             },
             {
