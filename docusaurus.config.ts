@@ -205,7 +205,7 @@ const config: Config = {
           items: [
             {
               label: '工作日志',
-              to: '/',
+              to: '/knowledge/linuxmirrors',
             },
             {
               label: '运维自动化',

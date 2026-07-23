@@ -1,6 +1,5 @@
 ---
 title: LinuxMirrors 一键换源
-slug: /
 sidebar_position: 1
 ---
 
