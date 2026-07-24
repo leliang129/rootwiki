@@ -1,0 +1,8 @@
+{
+  "label": "Jenkins",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Jenkins 声明式流水线、多分支实践与运维要点。"
+  }
+}

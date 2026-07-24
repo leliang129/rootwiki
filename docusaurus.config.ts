@@ -171,22 +171,22 @@ const config: Config = {
             {
               type: 'docSidebar',
               sidebarId: 'gitlabSidebar',
-              label: 'GitLab Runner 部署',
+              label: 'GitLab CI/CD',
             },
             {
               type: 'docSidebar',
               sidebarId: 'jenkinsSidebar',
-              label: 'Jenkins 声明式流水线',
+              label: 'Jenkins',
             },
             {
               type: 'docSidebar',
               sidebarId: 'argocdSidebar',
-              label: 'Argo CD GitOps 管理',
+              label: 'Argo CD',
             },
             {
               type: 'docSidebar',
               sidebarId: 'argorolloutSidebar',
-              label: 'Argo Rollouts 渐进交付',
+              label: 'Argo Rollouts',
             },
           ],
         },
@@ -230,7 +230,7 @@ const config: Config = {
             },
             {
               label: 'CI/CD & GitOps',
-              to: '/devops/gitlab',
+              to: '/devops/gitlab/overview',
             },
           ],
         },

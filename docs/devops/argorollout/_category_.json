@@ -1,0 +1,8 @@
+{
+  "label": "Argo Rollouts",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Argo Rollouts 金丝雀、蓝绿等渐进式交付实践。"
+  }
+}

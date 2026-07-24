@@ -1,9 +1,9 @@
 ---
-title: Argo CD 声明式 GitOps 应用管理
-sidebar_position: 3
+title: 声明式 GitOps 应用管理
+sidebar_position: 1
 ---
 
-# Argo CD 声明式 GitOps 应用管理
+# 声明式 GitOps 应用管理
 
 Argo CD 是一款专为 Kubernetes 设计的、声明式的、遵循 GitOps 持续交付范式的工具。它以 Git 仓库作为“单一可信源”，自动监控 Git 中的 YAML 变化并同步部署到 Kubernetes 集群中。
 

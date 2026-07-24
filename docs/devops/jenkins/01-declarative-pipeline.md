@@ -1,9 +1,9 @@
 ---
-title: Jenkins 声明式流水线与多分支实践
-sidebar_position: 2
+title: 声明式流水线与多分支实践
+sidebar_position: 1
 ---
 
-# Jenkins 声明式流水线与多分支实践
+# 声明式流水线与多分支实践
 
 Jenkins 是一款老牌且强大的开源自动化持续集成/持续交付（CI/CD）工具。在现代运维流水线中，推荐使用**声明式流水线 (Declarative Pipeline)**。
 

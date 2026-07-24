@@ -1,0 +1,8 @@
+{
+  "label": "Argo CD",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Argo CD 声明式 GitOps 应用管理与常用运维命令。"
+  }
+}

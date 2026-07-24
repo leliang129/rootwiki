@@ -59,7 +59,7 @@ const categories: Category[] = [
     title: 'CI/CD & GitOps',
     kicker: 'DELIVERY',
     description: 'GitLab、Jenkins、Argo CD / Rollouts。',
-    to: '/devops/gitlab',
+    to: '/devops/gitlab/overview',
     icon: 'git',
     tone: 'cyan',
   },
@@ -78,7 +78,7 @@ const heroTree = [
   {prefix: 'container/', label: '容器与编排', to: '/container/docker/overview'},
   {prefix: 'monitor/', label: '监控与观测', to: '/monitor/prometheus'},
   {prefix: 'data/', label: '数据与中间件', to: '/data/mysql'},
-  {prefix: 'devops/', label: 'CI/CD & GitOps', to: '/devops/gitlab'},
+  {prefix: 'devops/', label: 'CI/CD & GitOps', to: '/devops/gitlab/overview'},
 ];
 
 const paths = [

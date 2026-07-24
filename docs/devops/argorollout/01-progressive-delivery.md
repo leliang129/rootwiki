@@ -1,9 +1,9 @@
 ---
-title: Argo Rollouts 渐进式交付实践
-sidebar_position: 4
+title: 渐进式交付实践
+sidebar_position: 1
 ---
 
-# Argo Rollouts 渐进式交付实践
+# 渐进式交付实践
 
 Argo Rollouts 是一款 Kubernetes Controller，提供更加高级且平滑的渐进式交付（Progressive Delivery）功能，例如**金丝雀发布 (Canary)**、**蓝绿发布 (Blue-Green)**。它在功能上完美替代并超越了 K8s 原生 Deployment 的滚动更新（RollingUpdate）。
 
