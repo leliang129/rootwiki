@@ -201,7 +201,7 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: '快速通道',
+          title: '核心专题',
           items: [
             {
               label: '工作日志',
@@ -222,7 +222,7 @@ const config: Config = {
           ],
         },
         {
-          title: '快速通道 2',
+          title: '数据与交付',
           items: [
             {
               label: '数据与中间件',
@@ -235,7 +235,7 @@ const config: Config = {
           ],
         },
         {
-          title: '常用运维工具/社区',
+          title: '工具与社区',
           items: [
             {
               label: 'Kubernetes 官网',

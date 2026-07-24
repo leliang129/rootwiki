@@ -28,3 +28,61 @@
   --ifm-color-primary-lightest: #b5d9ff;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* 首页走 docs slug:/，通过稳定的组件类名展开 Docusaurus 文档容器 */
+main:has(.homepage-root) {
+  flex-grow: 1;
+  width: 100%;
+  max-width: none !important;
+}
+
+main:has(.homepage-root) > .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+@layer docusaurus.infima {
+  main:has(.homepage-root) > .container {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+main:has(.homepage-root) article header,
+main:has(.homepage-root) .theme-doc-footer,
+main:has(.homepage-root) .pagination-nav,
+main:has(.homepage-root) .theme-doc-breadcrumbs,
+main:has(.homepage-root) .theme-doc-toc-desktop,
+main:has(.homepage-root) .theme-doc-toc-mobile,
+main:has(.homepage-root) .theme-doc-version-badge,
+main:has(.homepage-root) .theme-doc-version-banner {
+  display: none !important;
+}
+
+main:has(.homepage-root) article,
+main:has(.homepage-root) .theme-doc-markdown {
+  width: 100%;
+  margin: 0;
+}
+
+main:has(.homepage-root) .row {
+  display: block;
+  margin: 0;
+}
+
+main:has(.homepage-root) .col,
+main:has(.homepage-root) [class*='col--'] {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  flex: none !important;
+  margin: 0;
+  padding: 0;
+}
+
+/* 隐藏空的 TOC 列 */
+main:has(.homepage-root) .col--3 {
+  display: none !important;
+}
