@@ -121,14 +121,14 @@ Rails 处理 Web/API；Gitaly 负责 Git 对象读写；Sidekiq 消费 Redis 队
 
 | 组件 | 职责 | 详见 |
 | --- | --- | --- |
-| GitLab Rails | Web UI、REST/GraphQL API、权限与业务逻辑 | [02-components](./02-components#1-gitlab-rails) |
-| Gitaly | Git 仓库 RPC 服务，实际存储 Git 对象 | [02-components](./02-components#2-gitaly) |
-| PostgreSQL | 元数据、用户、MR、Pipeline 记录 | [02-components](./02-components#3-postgresql) |
-| Redis | 缓存、队列、会话、Rate Limit | [02-components](./02-components#4-redis) |
-| Sidekiq | 后台 Job 消费者 | [02-components](./02-components#5-sidekiq) |
-| Workhorse | 大文件上传、Git HTTP 智能代理 | [02-components](./02-components#6-workhorse) |
-| Nginx | 反向代理、TLS 终结、静态资源 | [02-components](./02-components#7-nginx) |
-| Container Registry | OCI 镜像存储与鉴权 | [02-components](./02-components#8-container-registry) |
+| GitLab Rails | Web UI、REST/GraphQL API、权限与业务逻辑 | [组件详解](./components#1-gitlab-rails) |
+| Gitaly | Git 仓库 RPC 服务，实际存储 Git 对象 | [组件详解](./components#2-gitaly) |
+| PostgreSQL | 元数据、用户、MR、Pipeline 记录 | [组件详解](./components#3-postgresql) |
+| Redis | 缓存、队列、会话、Rate Limit | [组件详解](./components#4-redis) |
+| Sidekiq | 后台 Job 消费者 | [组件详解](./components#5-sidekiq) |
+| Workhorse | 大文件上传、Git HTTP 智能代理 | [组件详解](./components#6-workhorse) |
+| Nginx | 反向代理、TLS 终结、静态资源 | [组件详解](./components#7-nginx) |
+| Container Registry | OCI 镜像存储与鉴权 | [组件详解](./components#8-container-registry) |
 
 :::tip
 排障时先确定请求类型：页面/API 走 Rails；`git clone/push` 走 Workhorse→Gitaly；Pipeline 卡住常查 Sidekiq 和 Runner，而不是 Nginx。
@@ -161,4 +161,4 @@ Rails 处理 Web/API；Gitaly 负责 Git 对象读写；Sidekiq 消费 Redis 队
 | Docker Compose | 中 | 依赖外部 DB/存储 | 开发/中小生产 |
 | Helm on K8s | 高 | Chart 支持分组件 HA | 500+ 或企业标准 |
 
-下一章从 [安装部署](./01-installation) 开始，按 Omnibus 与 Docker 给出可执行步骤。
+下一章从 [安装部署](./installation) 开始，按 Omnibus 与 Docker 给出可执行步骤。

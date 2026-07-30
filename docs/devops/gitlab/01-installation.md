@@ -285,4 +285,4 @@ ssh -T -p 2222 git@gitlab.example.com   # Docker 映射 2222 时
 4. HTTPS 证书浏览器无告警（或内网 CA 已信任）；
 5. 测试 `git clone` / `git push` 成功。
 
-下一章：[核心组件详解](./02-components)。
+下一章：[核心组件详解](./components)。

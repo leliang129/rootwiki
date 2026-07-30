@@ -194,4 +194,4 @@ OAuth（GitHub/Google）在 **Settings → General → Sign-in restrictions** �
 4. `main` 已保护且 Pipeline 必过；
 5. LDAP 同步与离职吊销流程已文档化。
 
-下一章：[GitLab Runner 管理](./05-runner)。
+下一章：[GitLab Runner 管理](./runner)。

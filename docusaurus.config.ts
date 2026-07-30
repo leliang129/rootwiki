@@ -83,7 +83,7 @@ const config: Config = {
             {
               type: 'docSidebar',
               sidebarId: 'ansibleSidebar',
-              label: 'Ansible 配置编排',
+              label: 'Ansible',
             },
             {
               type: 'docSidebar',

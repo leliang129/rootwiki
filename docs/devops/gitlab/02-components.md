@@ -166,4 +166,4 @@ sudo gitlab-ctl status
 sudo gitlab-rake gitlab:check
 ```
 
-下一章：[配置管理](./03-configuration)。
+下一章：[配置管理](./configuration)。

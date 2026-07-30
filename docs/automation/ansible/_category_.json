@@ -1,8 +1,8 @@
 {
-  "label": "Ansible 配置编排",
+  "label": "Ansible",
   "position": 2,
   "link": {
-    "type": "generated-index",
-    "description": "面向运维的 Ansible 系列：安装与 Inventory、Playbook、角色复用、幂等变更与生产落地规范。"
+    "type": "doc",
+    "id": "automation/ansible/intro"
   }
 }

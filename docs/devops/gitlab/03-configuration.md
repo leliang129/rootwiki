@@ -255,4 +255,4 @@ curl -fsS "https://gitlab.example.com/-/readiness"
 | Registry 401 | `registry_external_url` 与登录域名不一致 |
 | 502  after 调 puma | 降低 worker 数或加内存 |
 
-下一章：[用户与权限管理](./04-user-management)。
+下一章：[用户与权限管理](./user-management)。

@@ -261,4 +261,4 @@ test-runner:
     - uname -a
 ```
 
-返回 GitLab 运维手册上一章：[配置管理](./03-configuration) 或回到 [安装部署](./01-installation)。
+返回 GitLab 运维手册上一章：[配置管理](./configuration) 或回到 [安装部署](./installation)。
