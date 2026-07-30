@@ -1,302 +1,219 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
+import {
+  ChartNoAxesCombined,
+  Boxes,
+  ExternalLink,
+  FileCode2,
+  GitBranch,
+  Network,
+  RotateCcw,
+  Search,
+  Terminal,
+  TriangleAlert,
+} from 'lucide-react';
+import type {LucideIcon} from 'lucide-react';
 import styles from './styles.module.css';
 
-type IconName =
-  | 'book'
-  | 'terminal'
-  | 'cube'
-  | 'pulse'
-  | 'database'
-  | 'git'
-  | 'arrow'
-  | 'search'
-  | 'chevrons';
+type Technology = {
+  name: string;
+  icon: string;
+  to: string;
+};
 
-type Category = {
+type QuickLink = {
   title: string;
   description: string;
   to: string;
-  icon: IconName;
-  count: string;
+  icon: LucideIcon;
+  tone: 'orange' | 'teal' | 'blue';
 };
 
-const categories: Category[] = [
+type Sop = {
+  title: string;
+  description: string;
+  code: string;
+  to: string;
+  icon: LucideIcon;
+  tone: 'red' | 'blue' | 'green';
+};
+
+const technologies: Technology[] = [
+  {name: 'Kubernetes', icon: 'kubernetes', to: '/container/kubernetes/k8s-cheatsheet'},
+  {name: 'Prometheus', icon: 'prometheus', to: '/monitor/prometheus'},
+  {name: 'Grafana', icon: 'grafana', to: '/monitor/grafana'},
+  {name: 'Alertmanager', icon: 'prometheus', to: '/monitor/alertmanager'},
+  {name: 'Docker', icon: 'docker', to: '/container/docker/overview'},
+  {name: 'Argo CD', icon: 'argo', to: '/devops/argocd/01-gitops-application'},
+  {name: 'Argo Rollouts', icon: 'argo', to: '/devops/argorollout/01-progressive-delivery'},
+  {name: 'MySQL', icon: 'mysql', to: '/data/mysql'},
+  {name: 'Elasticsearch', icon: 'elasticsearch', to: '/data/elasticsearch'},
+  {name: 'Redis', icon: 'redis', to: '/data/redis/01-basics'},
+  {name: 'Kafka', icon: 'apachekafka', to: '/data/kafka'},
+  {name: 'GitLab', icon: 'gitlab', to: '/devops/gitlab/overview'},
+];
+
+const quickLinks: QuickLink[] = [
   {
-    title: '工作日志',
-    description: '换源、NVM、uv、tcpdump、nsenter 等工具速查',
-    to: '/knowledge/linuxmirrors',
-    icon: 'book',
-    count: '06',
+    title: 'Grafana 看板',
+    description: '指标体系、看板设计与大屏展示',
+    to: '/monitor/grafana',
+    icon: ChartNoAxesCombined,
+    tone: 'orange',
   },
   {
-    title: '运维自动化',
-    description: 'Python、Ansible、Terraform 自动化工程',
-    to: '/automation/python/overview',
-    icon: 'terminal',
-    count: '03',
+    title: 'Argo CD 交付发布',
+    description: '声明式 GitOps 应用管理实践',
+    to: '/devops/argocd/01-gitops-application',
+    icon: GitBranch,
+    tone: 'orange',
   },
   {
-    title: '容器与编排',
-    description: 'Docker 与 Kubernetes 构建、网络、排障',
-    to: '/container/docker/overview',
-    icon: 'cube',
-    count: '02',
+    title: 'Elasticsearch 维护',
+    description: '分片机制与集群日常运维',
+    to: '/data/elasticsearch',
+    icon: Search,
+    tone: 'teal',
   },
   {
-    title: '监控与观测',
-    description: 'Prometheus、Grafana、Alertmanager、夜莺',
-    to: '/monitor/prometheus',
-    icon: 'pulse',
-    count: '04',
-  },
-  {
-    title: '数据与中间件',
-    description: 'MySQL、Redis、ES、Kafka 运维调优',
-    to: '/data/mysql',
-    icon: 'database',
-    count: '04',
-  },
-  {
-    title: 'CI/CD & GitOps',
-    description: 'GitLab 手册、Jenkins、Argo CD / Rollouts',
-    to: '/devops/gitlab/overview',
-    icon: 'git',
-    count: '04',
+    title: 'Kubernetes 命令速查',
+    description: '集群巡检、排障与日常操作命令',
+    to: '/container/kubernetes/k8s-cheatsheet',
+    icon: Terminal,
+    tone: 'blue',
   },
 ];
 
-const paths = [
+const sops: Sop[] = [
   {
-    step: '01',
-    title: 'Python 运维自动化',
-    hint: '从零到平台脚本',
-    to: '/automation/python/overview',
+    title: 'Docker 故障诊断',
+    description: '容器启动、网络、存储与运行异常的排查路径。',
+    code: 'SOP-CONTAINER-09',
+    to: '/container/docker/troubleshooting',
+    icon: TriangleAlert,
+    tone: 'red',
   },
   {
-    step: '02',
-    title: 'Docker 生产实践',
-    hint: '镜像、网络与存储',
-    to: '/container/docker/overview',
+    title: 'Redis 高可用与故障处理',
+    description: '主从复制、Sentinel、Cluster 的运维与恢复操作。',
+    code: 'SOP-DATA-06',
+    to: '/data/redis/05-replication-sentinel',
+    icon: Network,
+    tone: 'blue',
   },
   {
-    step: '03',
-    title: 'Prometheus 监控',
-    hint: '指标、看板与告警',
-    to: '/monitor/prometheus',
+    title: 'GitLab 备份与恢复',
+    description: '备份策略、恢复验证与生产变更注意事项。',
+    code: 'SOP-DELIVERY-08',
+    to: '/devops/gitlab/08-backup-recovery',
+    icon: RotateCcw,
+    tone: 'green',
   },
 ];
-
-const shellNav = [
-  {label: '工作日志', active: false},
-  {label: '运维自动化', active: false},
-  {label: '容器与编排', active: true},
-  {label: '监控与观测', active: false},
-  {label: '数据与中间件', active: false},
-  {label: 'CI/CD & GitOps', active: false},
-];
-
-function Icon({name}: {name: IconName}): React.JSX.Element {
-  const common = {
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-    strokeWidth: 1.75,
-  };
-
-  const pathsMap: Record<IconName, React.JSX.Element> = {
-    book: (
-      <>
-        <path {...common} d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
-        <path {...common} d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" />
-      </>
-    ),
-    terminal: (
-      <>
-        <path {...common} d="m5 7 4 4-4 4" />
-        <path {...common} d="M12 15h7" />
-        <rect {...common} x="3" y="3" width="18" height="18" rx="2" />
-      </>
-    ),
-    cube: (
-      <>
-        <path {...common} d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
-        <path {...common} d="m4 7.5 8 4.5 8-4.5M12 12v9" />
-      </>
-    ),
-    pulse: (
-      <>
-        <path {...common} d="M3 12h4l2.2-5 4 10 2.2-5H21" />
-        <path {...common} d="M4 4v16M20 4v16" />
-      </>
-    ),
-    database: (
-      <>
-        <ellipse {...common} cx="12" cy="5" rx="8" ry="3" />
-        <path {...common} d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7" />
-      </>
-    ),
-    git: (
-      <>
-        <circle {...common} cx="6" cy="6" r="2" />
-        <circle {...common} cx="18" cy="18" r="2" />
-        <circle {...common} cx="18" cy="6" r="2" />
-        <path {...common} d="M8 6h4a6 6 0 0 1 6 6v4M8 6v12a6 6 0 0 0 6 0" />
-      </>
-    ),
-    arrow: (
-      <>
-        <path {...common} d="M5 12h14" />
-        <path {...common} d="m13 6 6 6-6 6" />
-      </>
-    ),
-    search: (
-      <>
-        <circle {...common} cx="11" cy="11" r="7" />
-        <path {...common} d="m20 20-3.5-3.5" />
-      </>
-    ),
-    chevrons: (
-      <>
-        <path {...common} d="m7 6 5 5-5 5" />
-        <path {...common} d="m13 6 5 5-5 5" />
-      </>
-    ),
-  };
-
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-      {pathsMap[name]}
-    </svg>
-  );
-}
 
 export default function Homepage(): React.JSX.Element {
   return (
     <div className={`${styles.homepage} homepage-root`}>
-      <section className={styles.hero} aria-label="RootWiki 文档预览">
-        <div className={styles.heroGlow} aria-hidden="true" />
-
-        <div className={styles.shell} aria-hidden="true">
-          <aside className={styles.shellAside}>
-            <div className={styles.shellBrand}>
-              <span className={styles.shellMark} />
-              <span>rootwiki</span>
-            </div>
-            <div className={styles.shellSearch}>
-              <Icon name="search" />
-              <span>Search docs...</span>
-              <kbd>⌘K</kbd>
-            </div>
-            <nav className={styles.shellNav}>
-              {shellNav.map((item) => (
-                <div
-                  key={item.label}
-                  className={`${styles.shellNavItem} ${
-                    item.active ? styles.shellNavActive : ''
-                  }`}>
-                  {item.label}
-                </div>
-              ))}
-            </nav>
-          </aside>
-          <div className={styles.shellMain}>
-            <div className={styles.shellBreadcrumb}>
-              容器与编排 <span>/</span> Docker
-            </div>
-            <div className={styles.shellTitle}>Docker 生产实践</div>
-            <div className={styles.shellLines}>
-              <span className={styles.shellLineWide} />
-              <span className={styles.shellLineMid} />
-              <span className={styles.shellLineShort} />
-            </div>
-            <div className={styles.shellCode}>
-              <span className={styles.shellCodeBar}>
-                <i />
-                <i />
-                <i />
-                overview.md
-              </span>
-              <pre>
-                <code>
-                  {`# 构建并推送镜像
-docker build -t registry.example.com/app:1.0 .
-docker push registry.example.com/app:1.0`}
-                </code>
-              </pre>
-            </div>
+      <div className={styles.main}>
+        <section className={styles.banner} aria-labelledby="homepage-title">
+          <div className={styles.bannerCopy}>
+            <h1 id="homepage-title">SRE 平台工程与云原生技术文档</h1>
+            <p>
+              提供 Kubernetes 集群架构、Prometheus 监控告警、GitOps 持续交付以及基础设施的运维文档、
+              故障处理手册和常用工具入口。
+            </p>
           </div>
-        </div>
-      </section>
+          <Boxes className={styles.bannerIcon} aria-hidden="true" strokeWidth={1} />
+        </section>
 
-      <main className={styles.main}>
-        <section className={styles.block} aria-labelledby="path-title">
-          <div className={styles.blockHead}>
-            <h2 id="path-title">推荐学习路径</h2>
-            <p>三步建立运维主线能力</p>
+        <section id="tech-stack" className={styles.section} aria-labelledby="tech-stack-title">
+          <div className={styles.sectionHead}>
+            <h2 id="tech-stack-title">
+              <Boxes aria-hidden="true" size={18} strokeWidth={2} />
+              技术栈生态矩阵
+            </h2>
+            <p>点击图标直接跳至关联文档</p>
           </div>
-
-          <ol className={styles.timeline}>
-            {paths.map((item, index) => (
-              <li key={item.to} className={styles.timelineItem}>
-                <div className={styles.timelineRail} aria-hidden="true">
-                  <span className={styles.timelineDot}>{item.step}</span>
-                  {index < paths.length - 1 ? (
-                    <span className={styles.timelineLine} />
-                  ) : null}
-                </div>
-                <Link className={styles.timelineCard} to={item.to}>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.hint}</p>
-                  </div>
-                  <Icon name="chevrons" />
+          <div className={styles.stackPanel}>
+            <div className={styles.techGrid}>
+              {technologies.map((item) => (
+                <Link key={item.name} className={styles.techItem} to={item.to}>
+                  <img
+                    src={`https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/${item.icon}.svg`}
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                  />
+                  <span>{item.name}</span>
                 </Link>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className={styles.block} aria-labelledby="domains-title">
-          <div className={styles.blockHeadSplit}>
-            <div>
-              <h2 id="domains-title">按领域探索</h2>
-              <p>六个专题入口，与顶部导航一致</p>
+              ))}
             </div>
-            <Link className={styles.textLink} to="/devops/gitlab/overview">
-              从 GitLab 手册开始
-              <Icon name="arrow" />
-            </Link>
-          </div>
-
-          <div className={styles.domainGrid}>
-            {categories.map((item) => (
-              <Link key={item.title} className={styles.domainCard} to={item.to}>
-                <div className={styles.domainCardTop}>
-                  <span className={styles.domainIcon}>
-                    <Icon name={item.icon} />
-                  </span>
-                  <span className={styles.domainCount}>{item.count}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </Link>
-            ))}
           </div>
         </section>
 
-        <section className={styles.cta} aria-label="常用导航入口">
-          <div>
-            <h2>卡住了？先去常用导航</h2>
-            <p>镜像站、官方文档、社区与日常工具，一张表找齐。</p>
+        <section id="quick-tools" className={styles.section} aria-labelledby="quick-tools-title">
+          <div className={styles.sectionHead}>
+            <h2 id="quick-tools-title">
+              <ExternalLink aria-hidden="true" size={17} strokeWidth={2} />
+              快速控制台直达
+            </h2>
           </div>
-          <Link className={styles.btnPrimary} to="/nav">
-            打开导航
-            <Icon name="arrow" />
-          </Link>
+          <div className={styles.quickGrid}>
+            {quickLinks.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <Link key={item.to} className={`${styles.quickCard} ${styles[item.tone]}`} to={item.to}>
+                    <span>
+                      <strong>{item.title}</strong>
+                      <small>{item.description}</small>
+                    </span>
+                    <Icon aria-hidden="true" size={20} strokeWidth={1.9} />
+                  </Link>
+                );
+            })}
+          </div>
         </section>
-      </main>
+
+        <section id="sop-docs" className={styles.section} aria-labelledby="sop-title">
+          <div className={styles.sectionHead}>
+            <h2 id="sop-title">
+              <FileCode2 aria-hidden="true" size={18} strokeWidth={2} />
+              运维 SOP & 知识库文档
+            </h2>
+          </div>
+          <div className={styles.sopList}>
+            {sops.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <Link key={item.to} className={styles.sopItem} to={item.to}>
+                    <span className={`${styles.sopIcon} ${styles[item.tone]}`} aria-hidden="true">
+                      <Icon size={19} strokeWidth={1.9} />
+                    </span>
+                    <span className={styles.sopCopy}>
+                      <strong>{item.title}</strong>
+                      <small>{item.description}</small>
+                    </span>
+                    <code>{item.code}</code>
+                  </Link>
+                );
+            })}
+          </div>
+        </section>
+      </div>
+
+      <footer className={styles.pageFooter}>
+        <div className={styles.footerInner}>
+          <span>Copyright © {new Date().getFullYear()} RootWiki.</span>
+          <nav aria-label="首页页脚导航">
+            <Link to="/knowledge/linuxmirrors">工作日志</Link>
+            <Link to="/devops/gitlab/overview">交付手册</Link>
+            <Link to="/nav">常用导航</Link>
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 }
