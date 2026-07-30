@@ -132,7 +132,6 @@ export default function Homepage(): React.JSX.Element {
               <Boxes aria-hidden="true" size={18} strokeWidth={2} />
               技术栈生态矩阵
             </h2>
-            <p>点击图标直接跳至关联文档</p>
           </div>
           <div className={styles.stackPanel}>
             <div className={styles.techGrid}>
@@ -206,7 +205,7 @@ export default function Homepage(): React.JSX.Element {
 
       <footer className={styles.pageFooter}>
         <div className={styles.footerInner}>
-          <span>Copyright © {new Date().getFullYear()} RootWiki.</span>
+          <span>Copyright © {new Date().getFullYear()} 有用的内容.</span>
           <nav aria-label="首页页脚导航">
             <Link to="/knowledge/linuxmirrors">工作日志</Link>
             <Link to="/devops/gitlab/overview">交付手册</Link>

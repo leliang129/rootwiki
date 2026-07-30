@@ -5,8 +5,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'RootWiki',
-  tagline: '至高权限的系统沉淀与硬核技术百科',
+  title: '有用的内容',
+  tagline: '收集那些随时会用到的内容',
   favicon: 'img/favicon.svg',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -58,9 +58,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'RootWiki',
+      title: '有用的内容',
       logo: {
-        alt: 'RootWiki Logo',
+        alt: '有用的内容 Logo',
         src: 'img/logo.svg',
       },
       items: [
@@ -252,7 +252,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} RootWiki. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} 有用的内容. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
