@@ -2,6 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import {
   ChartNoAxesCombined,
+  ChevronRight,
   Boxes,
   ExternalLink,
   FileCode2,
@@ -33,6 +34,7 @@ type Sop = {
   title: string;
   description: string;
   code: string;
+  highlights: string[];
   to: string;
   icon: LucideIcon;
   tone: 'red' | 'blue' | 'green';
@@ -89,6 +91,7 @@ const sops: Sop[] = [
     title: 'Docker 故障诊断',
     description: '容器启动、网络、存储与运行异常的排查路径。',
     code: 'SOP-CONTAINER-09',
+    highlights: ['运行状态', '网络连通', '存储挂载'],
     to: '/container/docker/troubleshooting',
     icon: TriangleAlert,
     tone: 'red',
@@ -97,6 +100,7 @@ const sops: Sop[] = [
     title: 'Redis 高可用与故障处理',
     description: '主从复制、Sentinel、Cluster 的运维与恢复操作。',
     code: 'SOP-DATA-06',
+    highlights: ['主从复制', 'Sentinel', '故障切换'],
     to: '/data/redis/05-replication-sentinel',
     icon: Network,
     tone: 'blue',
@@ -105,6 +109,7 @@ const sops: Sop[] = [
     title: 'GitLab 备份与恢复',
     description: '备份策略、恢复验证与生产变更注意事项。',
     code: 'SOP-DELIVERY-08',
+    highlights: ['备份校验', '恢复演练', '变更回滚'],
     to: '/devops/gitlab/08-backup-recovery',
     icon: RotateCcw,
     tone: 'green',
@@ -187,15 +192,21 @@ export default function Homepage(): React.JSX.Element {
                 const Icon = item.icon;
 
                 return (
-                  <Link key={item.to} className={styles.sopItem} to={item.to}>
+                  <Link key={item.to} className={styles.sopItem} data-tone={item.tone} to={item.to}>
                     <span className={`${styles.sopIcon} ${styles[item.tone]}`} aria-hidden="true">
                       <Icon size={19} strokeWidth={1.9} />
                     </span>
                     <span className={styles.sopCopy}>
                       <strong>{item.title}</strong>
                       <small>{item.description}</small>
+                      <span className={styles.sopHighlights} aria-label="关键检查项">
+                        {item.highlights.map((highlight) => (
+                          <span key={highlight}>{highlight}</span>
+                        ))}
+                      </span>
+                      <code>{item.code}</code>
                     </span>
-                    <code>{item.code}</code>
+                    <ChevronRight className={styles.sopArrow} aria-hidden="true" size={18} strokeWidth={2} />
                   </Link>
                 );
             })}
