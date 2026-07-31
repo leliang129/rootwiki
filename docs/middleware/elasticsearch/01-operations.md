@@ -1,6 +1,7 @@
 ---
 title: Elasticsearch 分片机制与集群维护
-sidebar_position: 4
+slug: /middleware/elasticsearch
+sidebar_position: 1
 ---
 
 # Elasticsearch 分片机制与集群维护

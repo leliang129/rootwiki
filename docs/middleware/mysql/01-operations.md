@@ -1,6 +1,7 @@
 ---
 title: MySQL 生产性能调优与备份
-sidebar_position: 2
+slug: /middleware/mysql
+sidebar_position: 1
 ---
 
 # MySQL 生产性能调优与备份

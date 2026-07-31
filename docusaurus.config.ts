@@ -121,8 +121,18 @@ const config: Config = {
             },
             {
               type: 'docSidebar',
+              sidebarId: 'victoriametricsSidebar',
+              label: 'VictoriaMetrics 时序存储',
+            },
+            {
+              type: 'docSidebar',
               sidebarId: 'grafanaSidebar',
               label: 'Grafana 看板设计',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'skywalkingSidebar',
+              label: 'SkyWalking 链路追踪',
             },
             {
               type: 'docSidebar',
@@ -150,6 +160,11 @@ const config: Config = {
               type: 'docSidebar',
               sidebarId: 'redisSidebar',
               label: 'Redis 高可用维护',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'nginxSidebar',
+              label: 'Nginx 反向代理与流量治理',
             },
             {
               type: 'docSidebar',
