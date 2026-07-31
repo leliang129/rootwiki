@@ -48,10 +48,10 @@ const technologies: Technology[] = [
   {name: 'Docker', icon: 'docker', to: '/container/docker/overview'},
   {name: 'Argo CD', icon: 'argo', to: '/devops/argocd/gitops-application'},
   {name: 'Argo Rollouts', icon: 'argo', to: '/devops/argorollout/progressive-delivery'},
-  {name: 'MySQL', icon: 'mysql', to: '/data/mysql'},
-  {name: 'Elasticsearch', icon: 'elasticsearch', to: '/data/elasticsearch'},
-  {name: 'Redis', icon: 'redis', to: '/data/redis/basics'},
-  {name: 'Kafka', icon: 'apachekafka', to: '/data/kafka'},
+  {name: 'MySQL', icon: 'mysql', to: '/middleware/mysql'},
+  {name: 'Elasticsearch', icon: 'elasticsearch', to: '/middleware/elasticsearch'},
+  {name: 'Redis', icon: 'redis', to: '/middleware/redis/basics'},
+  {name: 'Kafka', icon: 'apachekafka', to: '/middleware/kafka'},
   {name: 'GitLab', icon: 'gitlab', to: '/devops/gitlab/overview'},
 ];
 
@@ -73,7 +73,7 @@ const quickLinks: QuickLink[] = [
   {
     title: 'Elasticsearch 维护',
     description: '分片机制与集群日常运维',
-    to: '/data/elasticsearch',
+    to: '/middleware/elasticsearch',
     icon: Search,
     tone: 'teal',
   },
@@ -101,7 +101,7 @@ const sops: Sop[] = [
     description: '主从复制、Sentinel、Cluster 的运维与恢复操作。',
     code: 'SOP-DATA-06',
     highlights: ['主从复制', 'Sentinel', '故障切换'],
-    to: '/data/redis/replication-sentinel',
+    to: '/middleware/redis/replication-sentinel',
     icon: Network,
     tone: 'blue',
   },

@@ -226,7 +226,7 @@ const config: Config = {
           items: [
             {
               label: '数据与中间件',
-              to: '/data/mysql',
+              to: '/middleware/mysql',
             },
             {
               label: 'CI/CD & GitOps',

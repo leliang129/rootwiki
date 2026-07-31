@@ -1,8 +1,6 @@
 {
   "label": "夜莺监控",
   "position": 4,
-  "link": {
-    "type": "generated-index",
-    "description": "夜莺（Nightingale）监控平台的部署、数据源接入、告警规则与生产运维实践。"
-  }
+  "collapsible": true,
+  "collapsed": false
 }

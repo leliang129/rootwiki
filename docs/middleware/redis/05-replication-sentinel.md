@@ -12,15 +12,7 @@ description: 了解复制原理，搭建主从与 Sentinel，并完成故障切�
 
 ## 1. 先看清拓扑
 
-```text
-                   ┌→ replica-1（默认只读）
-应用 → master（写）┤
-                   └→ replica-2（默认只读）
-
-sentinel-1 ┐
-sentinel-2 ├→ 监控 master/replica，并对故障切换投票
-sentinel-3 ┘
-```
+![Redis 主从复制与 Sentinel 高可用架构](https://raw.githubusercontent.com/leliang129/img_picgo/main/gpt-image2_20260731_151006_1_1785482370_23206.png)
 
 复制默认是异步的：主节点向客户端返回成功时，写入可能尚未到达副本。因此主机突然损坏时仍可能丢失最近写入。`WAIT` 能等待副本确认，但它不是强一致事务，不能消除所有故障窗口。
 

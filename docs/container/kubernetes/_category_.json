@@ -1,8 +1,8 @@
 {
-  "label": "容器与 Kubernetes",
+  "label": "Kubernetes 实战",
   "position": 3,
   "link": {
     "type": "generated-index",
-    "description": "记录 Docker 容器、Kubernetes 编排以及相关微服务架构的实践与命令速查。"
+    "description": "从本地练习环境、工作负载到生产运维，建立可操作的 Kubernetes 知识体系。"
   }
 }

@@ -25,11 +25,7 @@ redis-cli -c -h 10.0.20.11 CLUSTER KEYSLOT '{order:1001}:items'
 
 ## 2. 规划三主三从
 
-```text
-master-1 slots 0-5460       → replica-1
-master-2 slots 5461-10922   → replica-2
-master-3 slots 10923-16383  → replica-3
-```
+![Redis Cluster 三主三从与 Hash Slot 拓扑](https://raw.githubusercontent.com/leliang129/img_picgo/main/gpt-image2_20260731_151017_1_1785482370_21458.png)
 
 主节点和自己的副本要跨主机/可用区。节点需互通服务端口和 Cluster bus 端口，bus 默认是服务端口加 10000，例如 6379 对应 16379。
 
