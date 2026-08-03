@@ -1,8 +1,8 @@
 {
-  "label": "Jenkins",
+  "label": "Jenkins 运维实战手册",
   "position": 2,
   "link": {
     "type": "generated-index",
-    "description": "Jenkins 声明式流水线、多分支实践与运维要点。"
+    "description": "Jenkins 声明式流水线、Kubernetes 动态 Agent、权限安全与运维最佳实践。"
   }
 }
