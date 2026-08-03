@@ -86,3 +86,32 @@ main:has(.homepage-root) [class*='col--'] {
 main:has(.homepage-root) .col--3 {
   display: none !important;
 }
+
+/* 目录属于页面内容，不创建第二个独立滚动容器。 */
+main .theme-doc-toc-desktop {
+  max-height: none;
+  overflow-y: visible;
+}
+
+/*
+ * 997px 至 1100px 之间仍会使用桌面文档布局，但同时展示左侧文档栏和
+ * 右侧长目录会让正文过窄，并产生两套相互干扰的滚动区域。
+ * 保留左侧导航，将右侧目录切换为正文顶部的可折叠目录。
+ */
+@media (min-width: 997px) and (max-width: 1100px) {
+  main .theme-doc-toc-desktop {
+    display: none;
+  }
+
+  main .col--3:has(> .theme-doc-toc-desktop) {
+    display: none;
+  }
+
+  main .docItemCol {
+    max-width: 100% !important;
+  }
+
+  main .theme-doc-toc-mobile {
+    display: block;
+  }
+}
