@@ -52,7 +52,7 @@ const technologies: Technology[] = [
   {name: 'Elasticsearch', icon: 'elasticsearch', to: '/middleware/elasticsearch'},
   {name: 'Redis', icon: 'redis', to: '/middleware/redis/basics'},
   {name: 'Kafka', icon: 'apachekafka', to: '/middleware/kafka'},
-  {name: 'GitLab', icon: 'gitlab', to: '/devops/gitlab/overview'},
+  {name: 'GitLab', icon: 'gitlab', to: '/devops/gitlab/introduction'},
 ];
 
 const quickLinks: QuickLink[] = [
@@ -219,7 +219,7 @@ export default function Homepage(): React.JSX.Element {
           <span>Copyright © {new Date().getFullYear()} 有用的内容.</span>
           <nav aria-label="首页页脚导航">
             <Link to="/knowledge/linuxmirrors">工作日志</Link>
-            <Link to="/devops/gitlab/overview">交付手册</Link>
+            <Link to="/devops/gitlab/introduction">交付手册</Link>
             <Link to="/nav">常用导航</Link>
           </nav>
         </div>

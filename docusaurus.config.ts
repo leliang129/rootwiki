@@ -245,7 +245,7 @@ const config: Config = {
             },
             {
               label: 'CI/CD & GitOps',
-              to: '/devops/gitlab/overview',
+              to: '/devops/gitlab/introduction',
             },
           ],
         },

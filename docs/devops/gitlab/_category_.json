@@ -2,7 +2,7 @@
   "label": "GitLab 运维实战手册",
   "position": 1,
   "link": {
-    "type": "doc",
-    "id": "devops/gitlab/overview"
+    "type": "generated-index",
+    "description": "GitLab 从安装部署、CI/CD、Registry 到高可用与安全加固的运维实践。"
   }
 }
