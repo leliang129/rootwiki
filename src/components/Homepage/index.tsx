@@ -46,7 +46,7 @@ const technologies: Technology[] = [
   {name: 'Grafana', icon: 'grafana', to: '/monitor/grafana'},
   {name: 'Alertmanager', icon: 'prometheus', to: '/monitor/alertmanager'},
   {name: 'Docker', icon: 'docker', to: '/container/docker/overview'},
-  {name: 'Argo CD', icon: 'argo', to: '/devops/argocd/gitops-application'},
+  {name: 'Argo CD', icon: 'argo', to: '/devops/argocd/application'},
   {name: 'Argo Rollouts', icon: 'argo', to: '/devops/argorollout/progressive-delivery'},
   {name: 'MySQL', icon: 'mysql', to: '/middleware/mysql'},
   {name: 'Elasticsearch', icon: 'elasticsearch', to: '/middleware/elasticsearch'},
@@ -66,7 +66,7 @@ const quickLinks: QuickLink[] = [
   {
     title: 'Argo CD 交付发布',
     description: '声明式 GitOps 应用管理实践',
-    to: '/devops/argocd/gitops-application',
+    to: '/devops/argocd/application',
     icon: GitBranch,
     tone: 'orange',
   },

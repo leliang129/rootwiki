@@ -3,6 +3,6 @@
   "position": 3,
   "link": {
     "type": "generated-index",
-    "description": "Argo CD 声明式 GitOps 应用管理与常用运维命令。"
+    "description": "从 GitOps 基础到应用交付、多集群治理、权限安全、高可用与生产运维的 Argo CD 实践。"
   }
 }
