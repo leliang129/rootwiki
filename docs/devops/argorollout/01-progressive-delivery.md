@@ -1,17 +1,26 @@
 ---
-title: 渐进式交付实践
+title: 01. Canary 渐进式交付
 sidebar_position: 1
+description: 从生产级 Rollout 清单开始，掌握 Canary 步骤、流量权重、暂停、晋级和回滚。
 ---
 
 # 渐进式交付实践
 
-Argo Rollouts 是一款 Kubernetes Controller，提供更加高级且平滑的渐进式交付（Progressive Delivery）功能，例如**金丝雀发布 (Canary)**、**蓝绿发布 (Blue-Green)**。它在功能上完美替代并超越了 K8s 原生 Deployment 的滚动更新（RollingUpdate）。
+本篇以一个支付服务为例，完整演示 Argo Rollouts 的 Canary 发布。目标不是记住一份 YAML，而是理解发布过程中每一个对象和状态如何配合：新 ReplicaSet 先启动，流量按权重切分，指标和人工确认通过后再继续放量。
 
----
+## 1. 发布前准备
 
-## 1. 金丝雀发布模型（Rollout CRD）
+在创建 Rollout 前至少确认：
 
-以下是一个生产级的 `Rollout` 清单，使用了 Istio 流量网格实现基于比例的精准流量切分：
+- 镜像使用不可变 tag 或 digest，不使用 `latest`；
+- 稳定 Service、Canary Service 和流量路由规则已经存在或由同一批清单管理；
+- Pod 有可靠的 `readinessProbe`，否则 Controller 可能把“进程启动”误判为“服务可用”；
+- Prometheus、日志和业务探针能区分稳定版本与金丝雀版本；
+- 回滚不依赖数据库不可逆迁移，数据库变更遵循向前兼容策略。
+
+## 2. Canary Rollout 清单
+
+下面的示例使用 Istio `VirtualService` 按比例切分流量。`stableService` 和 `canaryService` 必须与 `VirtualService` 的路由配合，具体字段会随流量提供者不同而变化。
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1
@@ -53,22 +62,96 @@ spec:
             - containerPort: 8080
 ```
 
----
+清单中的关键字段如下：
 
-## 2. 命令行运维与发布控制
+| 字段 | 含义 | 运维注意事项 |
+| --- | --- | --- |
+| `replicas` | Rollout 期望的总副本数 | 发布期间新旧 ReplicaSet 可能同时占用容量 |
+| `stableService` | 稳定版本 Service 名称 | 不要与 Canary Service 共用同一个 selector 逻辑 |
+| `canaryService` | 金丝雀版本 Service 名称 | 用于流量提供者精确指向新版本 |
+| `setWeight` | 下一阶段的金丝雀流量比例 | 没有流量路由器时不代表真实百分比 |
+| `pause` | 暂停时间或无限期暂停 | 无限期暂停必须有明确的晋级责任人 |
+| `trafficRouting` | 调用 Istio、NGINX 等路由器 | 先验证入口流量确实经过该路由器 |
 
-使用 `kubectl-argo-rollouts` 插件可以直观、图形化地查看发布进度：
+## 3. 发布步骤如何执行
+
+Controller 会按以下顺序处理本示例：
+
+1. 创建或更新金丝雀 ReplicaSet，等待 Pod Ready；
+2. 将流量设置为 10%，进入 1 小时暂停；
+3. 暂停结束后提升到 30%，再次观察监控；
+4. 进入无限期暂停，等待负责人执行 `promote`；
+5. 晋级后提高到 60%，继续观察 30 分钟；
+6. 最后提升到 100%，旧版本 ReplicaSet 按策略缩容。
+
+`setWeight` 是发布步骤，不是指标判断。若要让错误率或延迟自动阻止放量，需要在步骤中加入 `analysis`，见 [Analysis 与流量治理](./03-analysis-and-traffic.md)。
+
+## 4. 查看发布状态
+
+使用 `kubectl-argo-rollouts` 插件查看当前步骤、稳定/金丝雀 ReplicaSet 和暂停原因：
 
 ```bash
-# 1. 实时监控金丝雀发布的每一个 Pod 状态和流量权重
+# 查看 Rollout 状态、当前步骤和暂停信息
 kubectl argo rollouts get rollout payment-service -n default
 
-# 2. 手动终止当前灰度发布，恢复流量，自动将新容器下线（秒级回滚安全保证）
-kubectl argo rollouts abort payment-service -n default
+# 持续观察变化；发布窗口中建议保留终端记录
+kubectl argo rollouts get rollout payment-service -n default --watch
 
-# 3. 在步骤 4 处于无限期暂停时，手动输入命令确认，继续后续的流量合并
+# 查看 Rollout 管理的 ReplicaSet 和 Pod
+kubectl argo rollouts list replicasets payment-service -n default
+kubectl get pods -n default -l app=payment-service -o wide
+```
+
+如果使用 Istio，还应同时检查路由权重是否变化：
+
+```bash
+kubectl get virtualservice payment-vs -n default -o yaml
+kubectl get destinationrule payment-dr -n default -o yaml
+```
+
+## 5. 暂停、晋级、终止与重试
+
+```bash
+# 在无限期 pause 步骤中继续发布
 kubectl argo rollouts promote payment-service -n default
 
-# 4. 重试处于中止或卡住状态的灰度
+# 终止当前发布，让流量回到稳定版本；不要把 abort 当成删除 Rollout
+kubectl argo rollouts abort payment-service -n default
+
+# 对中止后的 Rollout 重新执行发布流程
 kubectl argo rollouts retry payment-service -n default
+
+# 发布完成后查看历史版本
+kubectl argo rollouts history rollout payment-service -n default
 ```
+
+`abort` 只适合已确认新版本存在问题的场景。若只是想暂时观察，应使用 `pause`；若发布已经失败，应先查看 AnalysisRun、Pod 事件和路由状态，再决定 retry 还是回滚。
+
+## 6. 回滚策略
+
+优先通过 Git 回退镜像版本，让 Argo CD 重新同步，这是可审计的长期修复路径。紧急情况下可以使用 Rollouts CLI 触发回滚或终止当前版本，但事后必须把等效变更写回 Git：
+
+```bash
+# 查看历史版本和对应 ReplicaSet
+kubectl argo rollouts history rollout payment-service -n default
+
+# 紧急回退到上一版本；具体参数以客户端版本帮助为准
+kubectl argo rollouts undo payment-service -n default
+
+# 观察回退后的健康状态
+kubectl argo rollouts get rollout payment-service -n default --watch
+```
+
+:::warning[数据库迁移必须可兼容回滚]
+
+应用版本可以回滚，不代表数据库结构可以回滚。生产发布前应让旧版本和新版本在迁移窗口内都能读取数据，并把不可逆迁移拆成多个兼容步骤。
+
+:::
+
+## 7. 常见误区
+
+- 只看 `kubectl get pods`，不看实际入口流量和路由权重；
+- 把 `setWeight: 10` 理解成所有请求必然有 10% 到达金丝雀；
+- 没有设置 `readinessProbe` 就让 Rollout 自动晋级；
+- 使用无限期 `pause` 却没有发布窗口和通知责任人；
+- CLI 紧急回滚后不回写 Git，导致下一次 Argo CD 同步再次覆盖现场。
